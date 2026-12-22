@@ -89,7 +89,8 @@ footer p{margin:6px 0}
     {n:6,img:"varal",t:"Varal de parede retrátil",k:"Alumínio reforçado, aguenta até 80 kg",p:"R$52,90",d:"19/12",s:"Nota 4,8 · 20 mil+ vendidos",u:"https://s.shopee.com.br/8VBP6nPKUu"},
     {n:7,img:"boiserie",t:"Boiserie de EVA autocolante",k:"Moldura branca flexível · rolos de 5 m (1 a 4 rolos)",p:"",d:"",s:"Nota 4,9 · 20 mil+ vendidos",u:"https://s.shopee.com.br/7pviJa9NqG"},
     {n:8,img:"marmitas",t:"Kit 12 marmitas de 800 ml",k:"Com travas laterais, sem BPA",p:"R$40,00",d:"19/12",s:"Nota 4,8 · 10 mil+ vendidos",u:"https://s.shopee.com.br/5qAdvybrTI"},
-    {n:9,img:"organizador",t:"Organizador de gaveta modular",k:"Kit 6 peças · também tem kit 10 por R$49,95",p:"R$33,00",d:"20/12",s:"Nota 4,9 · 3 mil+ vendidos",u:"https://s.shopee.com.br/4qI8AOV3hk"}
+    {n:9,img:"organizador",t:"Organizador de gaveta modular",k:"Kit 6 peças · também tem kit 10 por R$49,95",p:"R$33,00",d:"20/12",s:"Nota 4,9 · 3 mil+ vendidos",u:"https://s.shopee.com.br/4qI8AOV3hk"},
+    {n:10,img:"potes",t:"Potes herméticos com trava",k:"Kit 4 potes de 1 litro",p:"R$49,99",d:"22/12",s:"Nota 4,9 · 20 mil+ vendidos",u:"https://s.shopee.com.br/9KkargTnRF"}
   ];
   // Produtos dos posts de 17 e 18/12, com o preço e a data que saíram no post.
   const antigos = [
@@ -122,7 +123,7 @@ footer p{margin:6px 0}
   ];
   // Agenda dos posts do Instagram/TikTok: "AAAA-MM-DD": número do achado.
   // A página mostra em "Do último post" o achado da data mais recente que já chegou.
-  const agenda = {"2026-12-22":1,"2026-12-23":2,"2026-12-24":3};
+  const agenda = {"2026-12-22":1,"2026-12-23":2,"2026-12-24":3,"2026-12-25":10};
   const d = new Date(), hoje = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const dia = Object.keys(agenda).filter(k => k <= hoje).sort().pop();
   const ULTIMO = dia ? agenda[dia] : 0;
