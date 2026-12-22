@@ -44,6 +44,12 @@ h2{font-size:18px;line-height:1.2;margin:0;font-weight:800}
 .all{max-width:560px;margin:0 auto;padding:8px 16px 0;text-align:center}
 .all .go{background:var(--teal);color:#fff;padding:0 20px}
 .all p{margin:8px 0 0;color:var(--soft);font-size:14px}
+.old{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.old li{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgb(0 0 0/.08);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.old div{flex:1;min-width:0}
+.old h3{font-size:17px;line-height:1.25;margin:0 0 2px;font-weight:800}
+.old p{margin:0;color:var(--soft);font-size:14px}
+.old .go{flex:none;margin:0;padding:0 14px;font-size:15px}
 footer{max-width:560px;margin:0 auto;padding:12px 16px 36px;color:var(--soft);font-size:14px;text-align:center}
 footer p{margin:6px 0}
 .proto{background:var(--mus);color:var(--deep);font-size:14px;font-weight:800;text-align:center;padding:8px 16px;margin:0}
@@ -63,6 +69,8 @@ footer p{margin:6px 0}
 <section class="last" id="lastsec" aria-labelledby="lt"><h2 id="lt">Do último post</h2><div id="last"></div></section>
 <div class="last"><h2>Todos desta semana</h2></div>
 <main id="list"></main>
+<section class="last" aria-labelledby="ot"><h2 id="ot">Dos posts anteriores</h2><ul class="old" id="old"></ul></section>
+<div class="all"><a class="go" id="pinterest" href="https://www.pinterest.com/acheipracasa77/" target="_blank" rel="noopener">Ver nosso Pinterest</a></div>
 <div class="all"><a class="go" id="vitrine" href="https://collshp.com/acheipracasa17648?view=storefront" target="_blank" rel="noopener">Ver todos os achados na Shopee</a><p>Na nossa vitrine da Shopee ficam também os achados das semanas anteriores.</p></div>
 <footer>
   <p>Esta página contém links de afiliado. Se você comprar por eles, ganhamos uma pequena comissão, sem custo a mais pra você.</p>
@@ -81,9 +89,22 @@ footer p{margin:6px 0}
     {n:8,img:"marmitas",t:"Kit 12 marmitas de 800 ml",k:"Com travas laterais, sem BPA",p:"R$40,00",d:"19/12",s:"Nota 4,8 · 10 mil+ vendidos",u:"https://s.shopee.com.br/5qAdvybrTI"},
     {n:9,img:"organizador",t:"Organizador de gaveta modular",k:"Kit 6 peças · também tem kit 10 por R$49,95",p:"R$33,00",d:"20/12",s:"Nota 4,9 · 3 mil+ vendidos",u:"https://s.shopee.com.br/4qI8AOV3hk"}
   ];
+  // Produtos dos posts de 17 e 18/12, com o preço e a data que saíram no post.
+  const antigos = [
+    {t:"Potes herméticos com trava",p:"Kit 4 potes de 1 L: R$49,99",d:"18/12",u:"https://s.shopee.com.br/7VIqpGhoQF"},
+    {t:"Escorredor de louça de 2 andares",p:"a partir de R$44,90",d:"17/12",u:"https://s.shopee.com.br/2VuFnfBthM"},
+    {t:"Kit 7 organizadores de acrílico",p:"a partir de R$36,85",d:"17/12",u:"https://s.shopee.com.br/2LapbMCX2L"},
+    {t:"Colmeia organizadora de gaveta",p:"2 colmeias M: R$40,00",d:"18/12",u:"https://s.shopee.com.br/7Ag0Qej56D"},
+    {t:"Mop spray com reservatório",p:"R$39,99",d:"18/12",u:"https://s.shopee.com.br/6fjjpjkz78"},
+    {t:"Kit 10 panos de prato de microfibra",p:"a partir de R$39,90",d:"17/12",u:"https://s.shopee.com.br/2BHPP3DANK"},
+    {t:"Kit 3 quadros de folhagens",p:"a partir de R$28,76",d:"17/12",u:"https://s.shopee.com.br/20xzCkDniJ"},
+    {t:"Kit 5 capas de almofada caneladas",p:"a partir de R$37,90",d:"17/12",u:"https://s.shopee.com.br/W9BPzJVl2"},
+    {t:"Comedouro elevado de inox",p:"a partir de R$31,29",d:"17/12",u:"https://s.shopee.com.br/LplDiEryY"},
+    {t:"Cama pet redonda de 50 cm",p:"a partir de R$26,90",d:"17/12",u:"https://s.shopee.com.br/W9BQ1EEdb"}
+  ];
   // Agenda dos posts do Instagram/TikTok: "AAAA-MM-DD": número do achado.
   // A página mostra em "Do último post" o achado da data mais recente que já chegou.
-  const agenda = {};
+  const agenda = {"2026-12-22":1,"2026-12-23":2,"2026-12-24":3};
   const d = new Date(), hoje = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const dia = Object.keys(agenda).filter(k => k <= hoje).sort().pop();
   const ULTIMO = dia ? agenda[dia] : 0;
@@ -102,6 +123,7 @@ footer p{margin:6px 0}
     </article>`;
   document.getElementById("last").innerHTML = items.filter(i => i.n === ULTIMO).map(i => card(i, "")).join("");
   document.getElementById("list").innerHTML = items.map(i => card(i, `achado-${i.n}`)).join("");
+  document.getElementById("old").innerHTML = antigos.map(i => `<li><div><h3>${esc(i.t)}</h3><p>${esc(i.p)} · visto em ${esc(i.d)}</p></div><a class="go" href="${esc(i.u)}" target="_blank" rel="noopener" aria-label="Ver na Shopee: ${esc(i.t)}">Ver na Shopee</a></li>`).join("");
   if (!ULTIMO) document.getElementById("lastsec").hidden = true;
   addEventListener("claude:export", e => e.detail.setRows("#list", items.map(i => ({"Nº":String(i.n),"Achado":i.t,"Detalhe":i.k,"Preço":i.p ? `${i.p} (visto em ${i.d})` : "ver no anúncio","Link":i.u}))));
 }
